@@ -49,12 +49,20 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      # Instalacao direta (a imagem windows-2022 atual nao tem "unzip", usado pelo subosito/flutter-action).
       - name: Install flutter
-        uses: subosito/flutter-action@2783a3f08e1baf891508463f8c6653c258246225 # v2.12.0
-        with:
-          channel: "stable"
-          flutter-version: ${{ env.FLUTTER_VERSION }}
-          architecture: x64
+        shell: pwsh
+        run: |
+          $dest = "C:\hostedtoolcache\windows\flutter"
+          $root = "$dest\stable-${{ env.FLUTTER_VERSION }}-x64"
+          New-Item -ItemType Directory -Force $dest | Out-Null
+          $zip = "$env:RUNNER_TEMP\flutter.zip"
+          Invoke-WebRequest "https://storage.googleapis.com/flutter_infra_release/releases/stable/windows/flutter_windows_${{ env.FLUTTER_VERSION }}-stable.zip" -OutFile $zip
+          tar -xf $zip -C $dest
+          Move-Item "$dest\flutter" $root
+          git config --global --add safe.directory '*'
+          "$root\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$root\bin\flutter.bat" --version
 
       - name: Replace engine with rustdesk custom flutter engine
         run: |
