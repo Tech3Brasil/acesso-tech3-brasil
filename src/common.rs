@@ -2515,7 +2515,24 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// Tech3 Brasil: marca "Acesso Tech3 Brasil" fixa neste build.
+/// - nome do programa (janela, bandeja, pasta de configuracao; as traducoes trocam "RustDesk" por ele);
+/// - sem instalacao como servico (sem acesso nao assistido), sem "Powered by", sem atualizacao do RustDesk.
+/// O servidor e a chave NAO ficam aqui: vem do instalador da Tech3 (configuracao do usuario).
+fn load_tech3_branding() {
+    *config::APP_NAME.write().unwrap() = "Acesso Tech3 Brasil".to_owned();
+    config::HARD_SETTINGS
+        .write()
+        .unwrap()
+        .insert("disable-installation".to_owned(), "Y".to_owned());
+    config::BUILTIN_SETTINGS
+        .write()
+        .unwrap()
+        .insert("hide-powered-by-me".to_owned(), "Y".to_owned());
+}
+
 pub fn load_custom_client() {
+    load_tech3_branding();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2614,6 +2631,7 @@ pub fn get_dst_align_rgba() -> usize {
 }
 
 pub fn read_custom_client(config: &str) {
+    load_tech3_branding();
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
