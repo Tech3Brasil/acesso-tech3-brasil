@@ -27,10 +27,10 @@ jobs:
           run-id: ${{ inputs.run-id }}
           github-token: ${{ github.token }}
 
-      - name: Servidor RustDesk local
+      - name: Servidor local, abrir o programa e fotografar a tela
         shell: pwsh
         run: |
-          $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } | Select-Object -First 1).IPAddress
+          $ip = (Get-NetIPConfiguration | Where-Object { $_.IPv4DefaultGateway } | Select-Object -First 1).IPv4Address.IPAddress
           "IP da maquina: $ip"
           Invoke-WebRequest https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-windows-x86_64-unsigned.zip -OutFile srv.zip
           Expand-Archive srv.zip srv
@@ -54,10 +54,6 @@ jobs:
           allow-hide-cm = 'N'
           "@ -replace '(?m)^\s+','' | Set-Content "$dir\Acesso Tech3 Brasil2.toml" -Encoding utf8
           Get-Content "$dir\Acesso Tech3 Brasil2.toml"
-
-      - name: Abrir o programa e fotografar a tela
-        shell: pwsh
-        run: |
           Add-Type -AssemblyName System.Windows.Forms, System.Drawing
           New-Item -ItemType Directory -Force fotos | Out-Null
           function Foto($nome) {
@@ -73,6 +69,9 @@ jobs:
           Start-Sleep 75; Foto '3-depois-de-2min'
           $info = @()
           $info += "processo ainda aberto: $(-not $p.HasExited)"
+          $info += "IP usado: $ip"
+          $info += (Get-Process hbbs,hbbr -ErrorAction SilentlyContinue | ForEach-Object { "servidor rodando: $($_.Name)" })
+          $info += (netstat -ano | Select-String ':21116 ' | ForEach-Object { $_.Line.Trim() })
           $info += (Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { "janela: $($_.ProcessName) = $($_.MainWindowTitle)" })
           $v = (Get-Item app\AcessoTech3Brasil.exe).VersionInfo
           $info += "ProductName=$($v.ProductName) Company=$($v.CompanyName) Version=$($v.ProductVersion)"
