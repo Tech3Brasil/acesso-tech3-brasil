@@ -1,0 +1,93 @@
+# Tech3 Brasil - teste visual do "Acesso Tech3 Brasil" numa maquina Windows do GitHub.
+# Baixa o programa compilado (artefato de outra execucao), sobe um servidor RustDesk local,
+# abre o programa e tira fotos da tela. As fotos ficam no branch "testes-tela".
+name: Tech3 - Teste de tela (Windows)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run-id:
+        description: "Execucao do build que gerou o artefato AcessoTech3Brasil-windows-x64"
+        required: true
+        default: "49899051383"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  teste:
+    runs-on: windows-2022
+    steps:
+      - name: Baixar o programa compilado
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          name: AcessoTech3Brasil-windows-x64
+          path: app
+          run-id: ${{ inputs.run-id }}
+          github-token: ${{ github.token }}
+
+      - name: Servidor RustDesk local
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-windows-x86_64-unsigned.zip -OutFile srv.zip
+          Expand-Archive srv.zip srv
+          $bin = (Get-ChildItem srv -Recurse -Filter hbbs.exe | Select-Object -First 1).DirectoryName
+          New-Item -ItemType Directory -Force dados | Out-Null
+          $env:DB_URL = "$PWD\dados\db.sqlite3"
+          Start-Process "$bin\hbbs.exe" -ArgumentList '-r','127.0.0.1:21117','-k','_' -WorkingDirectory "$PWD\dados" -RedirectStandardOutput hbbs.log -RedirectStandardError hbbs.err
+          Start-Process "$bin\hbbr.exe" -ArgumentList '-k','_' -WorkingDirectory "$PWD\dados" -RedirectStandardOutput hbbr.log -RedirectStandardError hbbr.err
+          for ($i=0; $i -lt 20 -and -not (Test-Path dados\id_ed25519.pub); $i++) { Start-Sleep 1 }
+          $chave = (Get-Content dados\id_ed25519.pub -Raw).Trim()
+          $dir = "$env:APPDATA\Acesso Tech3 Brasil\config"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          @"
+          [options]
+          custom-rendezvous-server = '127.0.0.1'
+          relay-server = '127.0.0.1'
+          key = '$chave'
+          enable-check-update = 'N'
+          approve-mode = 'click'
+          verification-method = 'use-temporary-password'
+          allow-hide-cm = 'N'
+          "@ -replace '(?m)^\s+','' | Set-Content "$dir\Acesso Tech3 Brasil2.toml" -Encoding utf8
+          Get-Content "$dir\Acesso Tech3 Brasil2.toml"
+
+      - name: Abrir o programa e fotografar a tela
+        shell: pwsh
+        run: |
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          New-Item -ItemType Directory -Force fotos | Out-Null
+          function Foto($nome) {
+            $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+            $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+            $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
+            $bmp.Save("fotos\$nome.png", [System.Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $bmp.Dispose()
+          }
+          Rename-Item app\rustdesk.exe AcessoTech3Brasil.exe
+          $p = Start-Process app\AcessoTech3Brasil.exe -PassThru
+          Start-Sleep 20; Foto '1-abertura'
+          Start-Sleep 25; Foto '2-depois-de-45s'
+          $info = @()
+          $info += "processo ainda aberto: $(-not $p.HasExited)"
+          $info += (Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { "janela: $($_.ProcessName) = $($_.MainWindowTitle)" })
+          $v = (Get-Item app\AcessoTech3Brasil.exe).VersionInfo
+          $info += "ProductName=$($v.ProductName) Company=$($v.CompanyName) Version=$($v.ProductVersion)"
+          $info += "--- hbbs.log ---"; $info += (Get-Content hbbs.log -Tail 15 -ErrorAction SilentlyContinue)
+          $info += "--- arquivos de config/log do programa ---"
+          $info += (Get-ChildItem "$env:APPDATA\Acesso Tech3 Brasil" -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $info | Set-Content fotos\resultado.txt -Encoding utf8
+          Get-Content fotos\resultado.txt
+
+      - name: Publicar as fotos no branch testes-tela
+        if: always()
+        shell: pwsh
+        run: |
+          if (-not (Test-Path fotos)) { exit 0 }
+          Set-Location fotos
+          git init -q
+          git config user.name "Tech3 Brasil"
+          git config user.email "acesso-tech3@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Teste de tela $(Get-Date -Format 'yyyy-MM-dd HH:mm')"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:testes-tela
