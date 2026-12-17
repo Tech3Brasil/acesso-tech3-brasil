@@ -30,12 +30,14 @@ jobs:
       - name: Servidor RustDesk local
         shell: pwsh
         run: |
+          $ip = (Get-NetIPAddress -AddressFamily IPv4 | Where-Object { $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' } | Select-Object -First 1).IPAddress
+          "IP da maquina: $ip"
           Invoke-WebRequest https://github.com/rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-windows-x86_64-unsigned.zip -OutFile srv.zip
           Expand-Archive srv.zip srv
           $bin = (Get-ChildItem srv -Recurse -Filter hbbs.exe | Select-Object -First 1).DirectoryName
           New-Item -ItemType Directory -Force dados | Out-Null
           $env:DB_URL = "$PWD\dados\db.sqlite3"
-          Start-Process "$bin\hbbs.exe" -ArgumentList '-r','127.0.0.1:21117','-k','_' -WorkingDirectory "$PWD\dados" -RedirectStandardOutput hbbs.log -RedirectStandardError hbbs.err
+          Start-Process "$bin\hbbs.exe" -ArgumentList '-r',"${ip}:21117",'-k','_' -WorkingDirectory "$PWD\dados" -RedirectStandardOutput hbbs.log -RedirectStandardError hbbs.err
           Start-Process "$bin\hbbr.exe" -ArgumentList '-k','_' -WorkingDirectory "$PWD\dados" -RedirectStandardOutput hbbr.log -RedirectStandardError hbbr.err
           for ($i=0; $i -lt 20 -and -not (Test-Path dados\id_ed25519.pub); $i++) { Start-Sleep 1 }
           $chave = (Get-Content dados\id_ed25519.pub -Raw).Trim()
@@ -43,8 +45,8 @@ jobs:
           New-Item -ItemType Directory -Force $dir | Out-Null
           @"
           [options]
-          custom-rendezvous-server = '127.0.0.1'
-          relay-server = '127.0.0.1'
+          custom-rendezvous-server = '$ip'
+          relay-server = '$ip'
           key = '$chave'
           enable-check-update = 'N'
           approve-mode = 'click'
