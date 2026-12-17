@@ -68,6 +68,7 @@ jobs:
           $p = Start-Process app\AcessoTech3Brasil.exe -PassThru
           Start-Sleep 20; Foto '1-abertura'
           Start-Sleep 25; Foto '2-depois-de-45s'
+          Start-Sleep 75; Foto '3-depois-de-2min'
           $info = @()
           $info += "processo ainda aberto: $(-not $p.HasExited)"
           $info += (Get-Process | Where-Object { $_.MainWindowTitle } | ForEach-Object { "janela: $($_.ProcessName) = $($_.MainWindowTitle)" })
@@ -76,6 +77,9 @@ jobs:
           $info += "--- hbbs.log ---"; $info += (Get-Content hbbs.log -Tail 15 -ErrorAction SilentlyContinue)
           $info += "--- arquivos de config/log do programa ---"
           $info += (Get-ChildItem "$env:APPDATA\Acesso Tech3 Brasil" -Recurse -File -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $info += "--- config usada ---"; $info += (Get-Content "$env:APPDATA\Acesso Tech3 Brasil\config\Acesso Tech3 Brasil2.toml" -ErrorAction SilentlyContinue)
+          $info += "--- log do programa ---"; $info += (Get-Content "$env:APPDATA\Acesso Tech3 Brasil\log\AcessoTech3Brasil_rCURRENT.log" -Tail 60 -ErrorAction SilentlyContinue)
+          $info += "--- hbbr.log ---"; $info += (Get-Content hbbr.log -Tail 10 -ErrorAction SilentlyContinue); $info += (Get-Content hbbs.err, hbbr.err -ErrorAction SilentlyContinue)
           $info | Set-Content fotos\resultado.txt -Encoding utf8
           Get-Content fotos\resultado.txt
 
