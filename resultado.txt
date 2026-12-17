@@ -1,0 +1,109 @@
+processo ainda aberto: True
+IP usado: 10.1.0.42
+servidor rodando: hbbr
+servidor rodando: hbbs
+TCP    0.0.0.0:21116          0.0.0.0:0              LISTENING       3064
+TCP    10.1.0.42:21116        10.1.0.42:61262        ESTABLISHED     3064
+TCP    10.1.0.42:61244        10.1.0.42:21116        TIME_WAIT       0
+TCP    10.1.0.42:61252        10.1.0.42:21116        TIME_WAIT       0
+TCP    10.1.0.42:61262        10.1.0.42:21116        ESTABLISHED     640
+TCP    [::]:21116             [::]:0                 LISTENING       3064
+UDP    0.0.0.0:21116          *:*                                    3064
+UDP    [::]:21116             *:*                                    3064
+janela: AcessoTech3Brasil = Acesso Tech3 Brasil
+janela: hbbr = D:\a\acesso-tech3-brasil\acesso-tech3-brasil\srv\x86_64\hbbr.exe
+janela: hbbs = D:\a\acesso-tech3-brasil\acesso-tech3-brasil\srv\x86_64\hbbs.exe
+janela: hosted-compute-agent = C:\ProgramData\GitHub\HostedComputeAgent\hosted-compute-agent
+janela: TextInputHost = Windows Input Experience
+ProductName=Acesso Tech3 Brasil Company=Tech3 Brasil Version=1.5.5+73
+--- hbbs.log ---
+[2026-12-17 18:14:43.279178 +00:00] INFO [src\common.rs:147] Private/public key written to id_ed25519/id_ed25519.pub
+[2026-12-17 18:14:43.279279 +00:00] INFO [src\rendezvous_server.rs:1243] Key: 4rQl9BUfU0DBzQzs2BzeptYKQr3RSlQhDOXftQG22aU=
+[2026-12-17 18:14:43.285305 +00:00] INFO [src\peer.rs:84] DB_URL=D:\a\acesso-tech3-brasil\acesso-tech3-brasil\dados\db.sqlite3
+[2026-12-17 18:14:43.292914 +00:00] INFO [src\rendezvous_server.rs:107] serial=0
+[2026-12-17 18:14:43.292936 +00:00] INFO [src\common.rs:45] rendezvous-servers=[]
+[2026-12-17 18:14:43.292952 +00:00] INFO [src\rendezvous_server.rs:109] Listening on tcp/udp :21116
+[2026-12-17 18:14:43.292954 +00:00] INFO [src\rendezvous_server.rs:110] Listening on tcp :21115, extra port for NAT test
+[2026-12-17 18:14:43.292956 +00:00] INFO [src\rendezvous_server.rs:111] Listening on websocket :21118
+[2026-12-17 18:14:43.294736 +00:00] INFO [src\rendezvous_server.rs:146] mask: None
+[2026-12-17 18:14:43.294752 +00:00] INFO [src\rendezvous_server.rs:147] local-ip: ""
+[2026-12-17 18:14:43.294890 +00:00] INFO [src\common.rs:45] relay-servers=["10.1.0.42:21117"]
+[2026-12-17 18:14:43.295419 +00:00] INFO [src\rendezvous_server.rs:161] ALWAYS_USE_RELAY=N
+[2026-12-17 18:14:43.295465 +00:00] INFO [src\rendezvous_server.rs:193] Start
+[2026-12-17 18:14:45.028363 +00:00] INFO [src\peer.rs:102] update_pk 224597812 [::ffff:10.1.0.42]:59005 b"e7a535df-6833-464b-a39b-a6d0f73ce5bc" b"o\x1c\x05\xe7\x8c\xac\x1b~F\xdd\xec\xceg\x96\xfa\x03\xf8\x96P`4#i)\xbc\xf91\tE\xe7\xb1u"
+--- arquivos de config/log do programa ---
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\config\Acesso Tech3 Brasil_hwcodec.toml
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\config\Acesso Tech3 Brasil_local.toml
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\config\Acesso Tech3 Brasil.toml
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\config\Acesso Tech3 Brasil2.toml
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\log\AcessoTech3Brasil_rCURRENT.log
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\log\check-hwcodec-config\AcessoTech3Brasil_rCURRENT.log
+C:\Users\runneradmin\AppData\Roaming\Acesso Tech3 Brasil\log\portable-service\AcessoTech3Brasil_rCURRENT.log
+--- config usada ---
+rendezvous_server = '10.1.0.42:21116'
+nat_type = 1
+serial = 0
+unlock_pin = ''
+
+[options]
+allow-hide-cm = 'N'
+relay-server = '10.1.0.42'
+verification-method = 'use-temporary-password'
+key = '4rQl9BUfU0DBzQzs2BzeptYKQr3RSlQhDOXftQG22aU='
+enable-check-update = 'N'
+av1-test = 'Y'
+approve-mode = 'click'
+custom-rendezvous-server = '10.1.0.42'
+local-ip-addr = '10.1.0.42'
+--- log do programa ---
+[2026-12-17 18:14:44.944812 +00:00] INFO [src\server\portable_service.rs:1006] start portable service
+[2026-12-17 18:14:44.950782 +00:00] INFO [src\server\portable_service.rs:276] Create shared memory, size: 8356032, flink: C:\ProgramData\Acesso Tech3 Brasil\portable_service_shmem\shared_memory_portable_service_640_01dd8e527e2a1317_59f1dd51
+[2026-12-17 18:14:44.955612 +00:00] INFO [src\ipc.rs:776] Started ipc_portable_service server at path: \\.\pipe\Acesso Tech3 Brasil\query_portable_service
+[2026-12-17 18:14:44.988047 +00:00] INFO [libs\hbb_common\src\config.rs:2015] Preload peers done in 67.9µs, batch_count: 100, total: 0
+[2026-12-17 18:14:44.988327 +00:00] INFO [src\server.rs:776] server not started: The system cannot find the file specified. (os error 2), no_server: false
+[2026-12-17 18:14:44.991124 +00:00] INFO [src\server.rs:781] try start server
+[2026-12-17 18:14:44.995116 +00:00] INFO [src\ipc.rs:776] Started ipc server at path: \\.\pipe\Acesso Tech3 Brasil\query
+[2026-12-17 18:14:45.001914 +00:00] WARN [src\server\printer_service.rs:79] Failed to get lib name, D:\a\acesso-tech3-brasil\acesso-tech3-brasil\app\printer_driver_adapter.dll not found
+[2026-12-17 18:14:45.001942 +00:00] ERROR [src\server.rs:175] printer service init failed: Failed to load func init
+[2026-12-17 18:14:45.002267 +00:00] INFO [src\rendezvous_mediator.rs:696] start rendezvous mediator of 10.1.0.42
+[2026-12-17 18:14:45.003605 +00:00] INFO [src\rendezvous_mediator.rs:417] start udp: 10.1.0.42:21116
+[2026-12-17 18:14:45.006617 +00:00] WARN [src\common.rs:2859] Failed to bind IPv6 socket: A socket operation was attempted to an unreachable network. (os error 10051)
+[2026-12-17 18:14:45.007137 +00:00] DEBUG [libs\hbb_common\src\udp.rs:68] Receive buf size of udp 0.0.0.0:0: Ok(131072)
+[2026-12-17 18:14:45.008056 +00:00] INFO [libs\scrap\src\common\codec.rs:1027] cpu num: 4, cpu usage: None, available memory: 13G, codec thread: 1
+[2026-12-17 18:14:45.022246 +00:00] WARN [libs\hbb_common\src\config.rs:797] ID is invalid, generating new one
+[2026-12-17 18:14:45.026227 +00:00] INFO [libs\hbb_common\src\config.rs:1225] Generated id 224597812
+[2026-12-17 18:14:45.027233 +00:00] INFO [src\rendezvous_mediator.rs:1352] register_pk of 10.1.0.42:21116 due to key not confirmed
+[2026-12-17 18:14:45.027434 +00:00] INFO [libs\hbb_common\src\config.rs:1286] Generated new keypair for id: 
+[2026-12-17 18:14:45.041074 +00:00] DEBUG [libs\hbb_common\src\config.rs:1138] Update rendezvous_server in config to 10.1.0.42:21116
+[2026-12-17 18:14:45.041098 +00:00] DEBUG [libs\hbb_common\src\config.rs:1139] {"10.1.0.42:21116": 18982}
+[2026-12-17 18:14:45.070763 +00:00] DEBUG [src\rendezvous_mediator.rs:463] Latency of 10.1.0.42:21116: 18.982ms
+[2026-12-17 18:14:45.073040 +00:00] INFO [src\common.rs:748] Testing nat ...
+[2026-12-17 18:14:45.075186 +00:00] DEBUG [src\common.rs:776] Got nat response from 10.1.0.42:21116: port=61172
+[2026-12-17 18:14:45.075780 +00:00] DEBUG [src\common.rs:776] Got nat response from 10.1.0.42:21115: port=61172
+[2026-12-17 18:14:45.076529 +00:00] INFO [src\common.rs:795] Tested nat type: ASYMMETRIC in 3.4645ms
+[2026-12-17 18:14:45.209187 +00:00] ERROR [src\common.rs:2911] Failed to get public IPv6 address: Failed to resolve STUN ipv6 server address: stun.nextcloud.com:443
+[2026-12-17 18:14:45.266445 +00:00] INFO [libs\scrap\src\common\codec.rs:1140] av1 time: key: 45.4049ms, non-key: 17.296333ms, consume: 254.9505ms
+[2026-12-17 18:14:45.359964 +00:00] INFO [libs\scrap\src\common\hwcodec.rs:526] set hwcodec config
+[2026-12-17 18:14:45.359993 +00:00] DEBUG [libs\scrap\src\common\hwcodec.rs:527] HwCodecConfig { signature: 0, ram_encode: [], ram_decode: [CodecInfo { name: "h264", mc_name: None, format: H264, priority: 3, hwdevice: AV_HWDEVICE_TYPE_NONE }, CodecInfo { name: "hevc", mc_name: None, format: H265, priority: 3, hwdevice: AV_HWDEVICE_TYPE_NONE }], vram_encode: [], vram_decode: [] }
+[2026-12-17 18:14:45.375958 +00:00] INFO [src\server\portable_service.rs:1364] Got portable service ipc connection
+[2026-12-17 18:14:45.760246 +00:00] INFO [libs\clipboard\src\context_send.rs:41] clipboard context for file transfer created.
+[2026-12-17 18:14:46.037046 +00:00] INFO [libs\scrap\src\common\hwcodec.rs:745] Check hwcodec config, exit with: exit code: 0
+[2026-12-17 18:14:50.013983 +00:00] WARN [src\common.rs:1656] HTTP POST to http://10.1.0.42:21114/api/sysinfo failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://10.1.0.42:21114/api/sysinfo\", source: hyper_util::client::legacy::Error(Connect, ConnectError(\"tcp connect error\", 10.1.0.42:21114, Os { code: 10061, kind: ConnectionRefused, message: \"No connection could be made because the target machine actively refused it.\" })) }")), trying TCP proxy fallback
+[2026-12-17 18:14:50.014157 +00:00] DEBUG [src\common.rs:1493] Sending POST /api/sysinfo via TCP proxy to 10.1.0.42:21116
+[2026-12-17 18:15:08.017314 +00:00] WARN [src\common.rs:1671] TCP proxy fallback also failed: deadline has elapsed
+[2026-12-17 18:15:10.018874 +00:00] WARN [src\common.rs:1656] HTTP POST to http://10.1.0.42:21114/api/heartbeat failed or 5xx (result: Err("reqwest::Error { kind: Request, url: \"http://10.1.0.42:21114/api/heartbeat\", source: hyper_util::client::legacy::Error(Connect, ConnectError(\"tcp connect error\", 10.1.0.42:21114, Os { code: 10061, kind: ConnectionRefused, message: \"No connection could be made because the target machine actively refused it.\" })) }")), trying TCP proxy fallback
+[2026-12-17 18:15:10.019037 +00:00] DEBUG [src\common.rs:1493] Sending POST /api/heartbeat via TCP proxy to 10.1.0.42:21116
+[2026-12-17 18:15:28.021137 +00:00] WARN [src\common.rs:1671] TCP proxy fallback also failed: deadline has elapsed
+[2026-12-17 18:15:28.021185 +00:00] WARN [src\hbbs_http\sync.rs:258] Heartbeat failed: reqwest::Error { kind: Request, url: "http://10.1.0.42:21114/api/heartbeat", source: hyper_util::client::legacy::Error(Connect, ConnectError("tcp connect error", 10.1.0.42:21114, Os { code: 10061, kind: ConnectionRefused, message: "No connection could be made because the target machine actively refused it." })) }
+[2026-12-17 18:16:19.008238 +00:00] DEBUG [src\rendezvous_mediator.rs:463] Latency of 10.1.0.42:21116: 15.522ms
+--- hbbr.log ---
+[2026-12-17 18:14:43.573436 +00:00] INFO [src\relay_server.rs:61] #blacklist(blacklist.txt): 0
+[2026-12-17 18:14:43.573471 +00:00] INFO [src\relay_server.rs:76] #blocklist(blocklist.txt): 0
+[2026-12-17 18:14:43.573473 +00:00] INFO [src\relay_server.rs:82] Listening on tcp :21117
+[2026-12-17 18:14:43.573480 +00:00] INFO [src\relay_server.rs:84] Listening on websocket :21119
+[2026-12-17 18:14:43.573482 +00:00] INFO [src\relay_server.rs:87] Start
+[2026-12-17 18:14:43.574923 +00:00] INFO [src\relay_server.rs:105] DOWNGRADE_THRESHOLD: 0.66
+[2026-12-17 18:14:43.574972 +00:00] INFO [src\relay_server.rs:115] DOWNGRADE_START_CHECK: 1800s
+[2026-12-17 18:14:43.574975 +00:00] INFO [src\relay_server.rs:125] LIMIT_SPEED: 32Mb/s
+[2026-12-17 18:14:43.574978 +00:00] INFO [src\relay_server.rs:136] TOTAL_BANDWIDTH: 1024Mb/s
+[2026-12-17 18:14:43.574985 +00:00] INFO [src\relay_server.rs:146] SINGLE_BANDWIDTH: 128Mb/s
